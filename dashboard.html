@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your TechBridge internship progress, manage tasks and explore modern web technologies.">
+
+    <title>Intern Dashboard | TechBridge</title>
+
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="dashboard.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ============ WEBSITE HEADER ============ -->
+    <header class="site-header">
+
+        <div class="logo-container">
+
+            <img src="./techbridge-logo.png" alt="TechBridge Logo" class="brand-logo">
+            <span class="brand-text">
+                <span class="brand-parent">by Baselink Services Limited</span>
+            </span>
+        </div>    
+ 
+        <nav class="header-nav header-toggle" aria-label="Main">
+            <ul class="nav-trail">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/programs.html">Programs</a></li>
+                <li><a href="/internship.html">Internship</a></li>
+                <li><a href="./roadmap.html">Roadmap</a></li>
+               <li><a href="/challenge.html">Challenge</a></li>
+                <li><a href="/form.html">Dashboard</a></li>
+            </ul>
+        </nav>
+
+        <div class="contact-container">
+        <a href="/index.html#contact" aria-label="Go to contact section" class="contact-FA">
+             <i class="fa-solid fa-address-book"></i>
+        </a>
+        <a href="https://forms.gle/ZUnPYYG6onzdQqAy8" target="_blank" class="header-cta">
+            Apply Now
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        </div>
+
+        <button class="menu-btn" aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+ 
+    </header>
+
+
+
+<main class="dashboard">
+
+    <!-- =================================
+         1. WELCOME SECTION
+    ================================== -->
+    <section class="dashboard-welcome">
+
+        <div class="welcome-content">
+
+            <h1>
+                Welcome back,
+                <span id="intern-name">Intern</span>!
+            </h1>
+
+            <p id="intern-track">Web Development Intern</p>
+
+            <div class="welcome-meta">
+                <span class="status-badge">
+                    <i class="fa-solid fa-circle"></i>
+                    <strong id="intern-status">In Progress</strong>
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         2. INTERNSHIP OVERVIEW
+    ================================== -->
+    <section class="dashboard-overview">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">Your Journey</span>
+                <h2>Internship Overview</h2>
+            </div>
+        </div>
+
+
+        <div class="overview-grid">
+
+            <!-- Overall Progress -->
+            <article class="overview-card progress-overview">
+
+                <div class="progress-circle" id="progress-circle">
+                    <h3 id="progress-percentage">0%</h3>
+                </div>
+
+                <div class="progress-details">
+                    <h3>Overall Progress</h3>
+                    <p id="progress-summary">0 of 8 Tasks</p>
+                </div>
+
+            </article>
+
+
+            <!-- Completed Tasks -->
+            <article class="overview-card">
+
+                <div class="overview-icon completed-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="overview-details">
+                    <span class="overview-label">Completed</span>
+                    <h3 id="completed-count">0</h3>
+                </div>
+
+            </article>
+
+
+            <!-- Remaining Tasks -->
+            <article class="overview-card">
+
+                <div class="overview-icon remaining-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div class="overview-details">
+                    <span class="overview-label">Remaining</span>
+                    <h3 id="remaining-count">8</h3>
+                </div>
+
+            </article>
+
+
+            <!-- Total Tasks Dropdown -->
+            <article class="overview-card total-tasks-card">
+
+                <button
+                    type="button"
+                    class="total-tasks-toggle"
+                    id="total-tasks-toggle"
+                    aria-expanded="false"
+                    aria-controls="total-tasks-dropdown"
+                >
+
+                    <span class="overview-icon total-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </span>
+
+                    <span class="overview-details">
+                        <span class="overview-label">Total Tasks</span>
+                        <strong id="total-tasks-count">8</strong>
+                    </span>
+
+                </button>
+
+
+                <!-- Dropdown Content -->
+                <div
+                    class="total-tasks-dropdown"
+                    id="total-tasks-dropdown"
+                    hidden
+                >
+
+                    <div class="dropdown-heading">
+                        <h4>All Internship Tasks</h4>
+                        <p>Quickly update your task progress.</p>
+                    </div>
+
+                    <!-- Quick task rows generated by JavaScript -->
+                    <div
+                        id="quick-task-list"
+                        class="quick-task-list"
+                    ></div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         3. TASK TRACKER
+    ================================== -->
+    <section class="task-tracker-section">
+
+        <div class="section-heading">
+
+            <div class="first">
+                <div class="track-font-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <h2>Task Tracker</h2>
+
+                <p>
+                    Track your internship tasks and mark them as completed.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Task Filters and Search -->
+        <div class="task-filter-container">
+
+            <div
+                class="task-filters"
+                role="group"
+                aria-label="Filter tasks"
+            >
+
+             <div class="btn-con">
+
+                <button
+                    type="button"
+                    class="task-filter active"
+                    data-filter="all"
+                    aria-pressed="true"
+                >
+                    All Tasks
+                </button>
+
+                <button
+                    type="button"
+                    class="task-filter"
+                    data-filter="completed"
+                    aria-pressed="false"
+                >
+                    Completed
+                </button>
+
+                <button
+                    type="button"
+                    class="task-filter"
+                    data-filter="in-progress"
+                    aria-pressed="false"
+                >
+                    In Progress
+                </button>
+
+                <button
+                    type="button"
+                    class="task-filter"
+                    data-filter="not-started"
+                    aria-pressed="false"
+                >
+                    Not Started
+                </button>
+
+                </div>
+
+
+                
+                <!-- Task Search -->
+                <div class="task-search">
+
+                 <i class="fa-solid fa-magnifying-glass"></i>
+
+                 <input
+                     type="search"
+                     id="task-search"
+                     placeholder="Search tasks..."
+                     aria-label="Search internship tasks"
+                >
+
+                 </div>
+            </div>
+
+        </div>
+
+
+        <!-- Task Cards Generated by JavaScript -->
+        <div
+            class="task-grid"
+            id="task-grid"
+        ></div>
+
+
+        <!-- Empty Search / Filter State -->
+        <p
+            class="empty-task-message"
+            id="empty-task-message"
+            hidden
+        >
+            No tasks match this filter.
+        </p>
+
+    </section>
+
+
+    <!-- =================================
+         4. TASK DETAILS MODAL
+    ================================== -->
+    <dialog
+        class="task-details-modal"
+        id="task-details-modal"
+    >
+
+        <div class="task-details-header">
+
+            <h2 id="task-modal-title">Task Details</h2>
+
+            <button
+                type="button"
+                id="close-task-modal"
+                aria-label="Close task details"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Selected Task Details Generated by JavaScript -->
+        <div
+            class="task-details-content"
+            id="task-details-content"
+        ></div>
+
+    </dialog>
+
+
+    <!-- =================================
+         5. BOTTOM DASHBOARD SECTIONS
+    ================================== -->
+    <div class="dashboard-bottom-grid">
+
+
+        <!-- Challenge Hub -->
+        <section class="dashboard-challenge-section">
+
+            <div class="challenge-content">
+
+                <div>
+                    <span class="section-eyebrow">
+                        Put Your Skills to Work
+                    </span>
+
+                    <h2>Ready for more practical experience?</h2>
+
+                    <p>
+                        Explore practical challenges designed to help you
+                        apply what you are learning.
+                    </p>
+                </div>
+
+
+                <a
+                    href="/challenge.html"
+                    class="challenge-link"
+                >
+                    Explore Challenges
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Modern Web Technologies -->
+        <section class="technology-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">Keep Learning</span>
+
+                    <h2>Explore Modern Web Technologies</h2>
+
+                    <p>
+                        Discover tools and technologies used to build
+                        modern web applications.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Technology Selection Buttons -->
+            <div
+                class="technology-tabs"
+                role="group"
+                aria-label="Choose a technology"
+            >
+
+                <button
+                    type="button"
+                    class="technology-tab"
+                    data-tech="nextjs"
+                    aria-pressed="false"
+                >
+                    Next.js
+                </button>
+
+                <button
+                    type="button"
+                    class="technology-tab"
+                    data-tech="vue"
+                    aria-pressed="false"
+                >
+                    Vue.js
+                </button>
+
+                <button
+                    type="button"
+                    class="technology-tab"
+                    data-tech="angular"
+                    aria-pressed="false"
+                >
+                    Angular
+                </button>
+
+                <button
+                    type="button"
+                    class="technology-tab"
+                    data-tech="backend"
+                    aria-pressed="false"
+                >
+                    Backend Development
+                </button>
+
+            </div>
+
+
+            <!-- Technology Information Populated by JavaScript -->
+            <div
+                class="technology-info"
+                id="technology-info"
+                hidden
+            >
+
+                <h3 id="technology-title"></h3>
+
+                <p id="technology-description"></p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+    <!-- ============ SITE FOOTER ============ -->
+    <footer class="site-footer">
+ 
+        <div class="footer-top">
+ 
+            <div class="footer-identity">
+                <a href="./index.html" class="brand-lockup" aria-label="TechBridge by Baselink Services Limited, home">
+                     <img src="./techbridge-logo.png" alt="TechBridge Logo" class="brand-logo">
+                    <span class="brand-text">
+                        <span class="brand-parent">by Baselink Services Limited</span>
+                    </span>
+                </a>
+                <p class="footer-motto">Bridging Learning to Real-World Experience</p>
+            </div>
+ 
+            <nav class="footer-nav" aria-label="Footer">
+                <ul class="footer-trail">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./programs.html">Programs</a></li>
+                    <li><a href="./internship.html">Internship</a></li>
+                    <li><a href="./roadmap.html">Roadmap</a></li>
+                    <li><a href="/challenge.html">Challenge</a></li>
+                    <li><a href="/form.html">Dashboard</a></li>
+                </ul>
+            </nav>
+ 
+            <ul class="footer-socials">
+                <li>
+                    <a href="https://www.linkedin.com/company/techbridge-services/ " target="_blank" rel="noopener" aria-label="TechBridge on LinkedIn">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com/p/Baselink-Services-100066771475783/" target="_blank" rel="noopener" aria-label="TechBridge on Facebook">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+ 
+        </div>
+ 
+        <div class="footer-copyright">
+            <small>&copy; 2026 TechBridge by Baselink Services Limited. All rights reserved.</small>
+        </div>
+ 
+    </footer>
+
+
+</body>
+</html>
