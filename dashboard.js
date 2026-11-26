@@ -138,9 +138,9 @@ async function fetchTasks() {
 
     try {
 
-        const response = await fetch('http://localhost:3002/api/tasks', {
-            cache: 'no-store'
-        });
+        const response = await fetch('https://techbridge-task-1-backend.onrender.com/api/tasks', {
+              cache: 'no-store'
+            });
 
         if (!response.ok) {
             throw new Error("Unable to fetch tasks");
@@ -172,8 +172,8 @@ async function checkBackendStatus() {
     try {
 
         const response = await fetch(
-            'http://localhost:3002/api/tasks'
-        );
+             'https://techbridge-task-1-backend.onrender.com/api/tasks'
+            );
 
         if (!response.ok) {
             throw new Error("Backend is unavailable");
@@ -529,7 +529,7 @@ async function updateTaskStatus(taskId, newStatus) {
 
 
    try {
-    const response = await fetch(`http://localhost:3002/api/tasks/${taskId}`, {
+    const response = await fetch(`https://techbridge-task-1-backend.onrender.com/api/tasks/${taskId}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
@@ -658,7 +658,7 @@ async function showTaskDetails(taskId, openModal = true) {
     let selectedTask;
 
     try {
-        const response = await fetch(`http://localhost:3002/api/tasks/${taskId}`);
+       const response = await fetch(`https://techbridge-task-1-backend.onrender.com/api/tasks/${taskId}`);
 
         if (!response.ok) {
             throw new Error("Unable to fetch task details");
