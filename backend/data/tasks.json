@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Build the TechBridge Homepage",
+    "description": "Create the first version of the TechBridge website using HTML and CSS. Structure the homepage sections, arrange content and apply basic styling to introduce TechBridge professionally.",
+    "day": 1,
+    "status": "in-progress",
+    "difficulty": "Beginner",
+    "modalDescription": "Design and develop a professional homepage that introduces TechBridge to potential interns and learners. Visitors should quickly understand what the organisation does, the programs it offers, the value of its internship and how to get involved."
+  },
+  {
+    "id": 2,
+    "title": "Build the TechBridge Programs Experience",
+    "description": "Create a Programs experience that presents the available learning programs offered by TechBridge. Organise program information into clear sections and maintain a consistent design with the homepage.",
+    "day": 4,
+    "status": "not-started",
+    "difficulty": "Beginner",
+    "modalDescription": "Develop a Programs experience that introduces the learning opportunities available at TechBridge. The page should help visitors understand the programs offered and make it easy to explore the options available to them."
+  },
+  {
+    "id": 3,
+    "title": "Build the Internship Tasks Experience",
+    "description": "Design and develop an interface presenting all eight internship tasks, including their descriptions, expectations and scheduled introduction days.",
+    "day": 8,
+    "status": "not-started",
+    "difficulty": "Intermediate",
+    "modalDescription": "Create an internship tasks experience that gives visitors a clear picture of what happens during the 30-day internship. The interface should introduce the tasks and help prospective interns understand how the learning journey is organised."
+  },
+  {
+    "id": 4,
+    "title": "Build an Interactive Task Tracker",
+    "description": "Use JavaScript to make the internship task experience interactive, allowing interns to monitor completed tasks and track their progress.",
+    "day": 11,
+    "status": "not-started",
+    "difficulty": "Intermediate",
+    "modalDescription": "Build an interactive roadmap that allows visitors to explore both TechBridge internship tracks. Visitors should be able to select either track and view its complete eight-task journey without refreshing the page."
+  },
+  {
+    "id": 5,
+    "title": "Build the Intern Registration Experience",
+    "description": "Create a professional registration and onboarding interface that allows prospective interns to begin their TechBridge internship registration.",
+    "day": 15,
+    "status": "not-started",
+    "difficulty": "Intermediate",
+    "modalDescription": "Develop a registration and onboarding experience through which prospective interns can provide their information and begin their TechBridge internship journey. The interface should make the registration process straightforward and professional."
+  },
+  {
+    "id": 6,
+    "title": "Build the Task Submission System",
+    "description": "Create an interface through which interns can prepare and submit completed task work for review.",
+    "day": 19,
+    "status": "not-started",
+    "difficulty": "Intermediate",
+    "modalDescription": "Create a task submission experience that gives interns a way to prepare and submit their completed assignments. The interface should make it clear which task is being submitted and provide a straightforward submission process."
+  },
+  {
+    "id": 7,
+    "title": "Build the Intern Dashboard",
+    "description": "Create a dashboard where interns can view their profile, internship progress, assigned tasks and submissions in one organised interface.",
+    "day": 22,
+    "status": "not-started",
+    "difficulty": "Advanced",
+    "modalDescription": "Develop an interactive dashboard that gives interns a central place to monitor their internship journey. They should be able to view their information, check their progress, interact with tasks and access their submissions."
+  },
+  {
+    "id": 8,
+    "title": "Build the Complete TechBridge Internship Platform",
+    "description": "Combine the homepage, Programs experience, Internship Tasks experience, interactive task tracker, registration experience, task submission system and intern dashboard into one connected platform.",
+    "day": 26,
+    "status": "not-started",
+    "difficulty": "Advanced",
+    "modalDescription": "Bring together the different website experiences developed throughout the internship to create a more complete TechBridge platform. The different pages and features should work together as parts of one consistent website."
+  }
+]
