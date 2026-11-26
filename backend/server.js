@@ -17,7 +17,10 @@ const tasksFile = path.join(__dirname, 'data', 'tasks.json');
 app.use(express.json());
 
 app.use(cors({
-    origin: 'http://127.0.0.1:3000'
+    origin: [
+        "http://127.0.0.1:3000",
+        "https://melodious-cuchufli-2dc49c.netlify.app"
+    ]
 }));
 
 app.use('/backend', (req, res) => {
