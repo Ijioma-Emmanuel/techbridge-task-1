@@ -3,23 +3,6 @@
    TECHBRIDGE INTERN DASHBOARD
    Task 6 - Dashboard Interactivity
 
-   Features:
-   1. Display intern name
-   2. Generate all eight tasks dynamically
-   3. Update task status
-   4. Calculate internship progress
-   5. Filter tasks by status
-   6. Search tasks
-   7. Generate quick task dropdown
-   8. Display task details in a modal
-   9. Explore modern web technologies
-
-   Task statuses:
-   - not-started
-   - in-progress
-   - completed
-===================================================== */
-
 
 /* =====================================================
    1. DISPLAY INTERN NAME
@@ -45,96 +28,8 @@ if (internNameElement) {
    All tasks begin as Not Started.
 ===================================================== */
 
+let tasks = [];
 
-const tasks = [
-    {
-        id: 1,
-        title: "Build the TechBridge Homepage",
-        day: 1,
-        description: "Create the first version of the TechBridge website using HTML and CSS.",
-        difficulty: "Beginner",
-        status: "not-started",
-
-        modalDescription: "Design and develop a professional homepage that introduces TechBridge to potential interns and learners. Visitors should quickly understand what the organisation does, the programs it offers, the value of its internship and how to get involved."
-    },
-
-    {
-        id: 2,
-        title: "Build the TechBridge Programs Experience",
-        day: 4,
-        description: "Create a Programs experience presenting TechBridge's available learning programs.",
-        difficulty: "Beginner",
-        status: "not-started",
-
-        modalDescription: "Develop a Programs experience that introduces the learning opportunities available at TechBridge. The page should help visitors understand the programs offered and make it easy to explore the options available to them."
-    },
-
-    {
-        id: 3,
-        title: "Build the Internship Tasks Experience",
-        day: 8,
-        description: "Create an interface that presents the TechBridge internship tasks and helps users understand the internship journey.",
-        difficulty: "Beginner → Intermediate",
-        status: "not-started",
-
-        modalDescription: "Create an internship tasks experience that gives visitors a clear picture of what happens during the 30-day internship. The interface should introduce the tasks and help prospective interns understand how the learning journey is organised."
-    },
-
-    {
-        id: 4,
-        title: "Build an Interactive Internship Roadmap",
-        day: 11,
-        description: "Use JavaScript to allow visitors to switch between the Data Analytics and Web Development internship tracks.",
-        difficulty: "Beginner → Intermediate",
-        status: "not-started",
-
-        modalDescription: "Build an interactive roadmap that allows visitors to explore both TechBridge internship tracks. Visitors should be able to select either track and view its complete eight-task journey without refreshing the page."
-    },
-
-    {
-        id: 5,
-        title: "Build the Intern Registration Experience",
-        day: 15,
-        description: "Create a professional registration and onboarding interface for TechBridge interns.",
-        difficulty: "Intermediate",
-        status: "not-started",
-
-        modalDescription: "Develop a registration and onboarding experience through which prospective interns can provide their information and begin their TechBridge internship journey. The interface should make the registration process straightforward and professional."
-    },
-
-    {
-        id: 6,
-        title: "Build the Task Submission System",
-        day: 19,
-        description: "Create an interface through which interns can prepare and submit their task work.",
-        difficulty: "Intermediate",
-        status: "not-started",
-
-        modalDescription: "Create a task submission experience that gives interns a way to prepare and submit their completed assignments. The interface should make it clear which task is being submitted and provide a straightforward submission process."
-    },
-
-    {
-        id: 7,
-        title: "Build the Intern Dashboard",
-        day: 22,
-        description: "Create a dashboard where an intern can view their profile, progress, tasks and submissions.",
-        difficulty: "Intermediate",
-        status: "not-started",
-
-        modalDescription: "Develop an interactive dashboard that gives interns a central place to monitor their internship journey. They should be able to view their information, check their progress, interact with tasks and access their submissions."
-    },
-
-    {
-        id: 8,
-        title: "Build the Complete TechBridge Internship Platform",
-        day: 26,
-        description: "Combine the different components created during the internship into a complete TechBridge platform.",
-        difficulty: "Intermediate",
-        status: "not-started",
-
-        modalDescription: "Bring together the different website experiences developed throughout the internship to create a more complete TechBridge platform. The different pages and features should work together as parts of one consistent website."
-    }
-];
 
 
 
@@ -143,6 +38,8 @@ const tasks = [
 ===================================================== */
 
 const taskGrid = document.querySelector("#task-grid");
+const backendStatusDot = document.querySelector("#backend-status-dot");
+const backendStatusText = document.querySelector("#backend-status-text");
 const quickTaskList = document.querySelector("#quick-task-list");
 
 const completedCount = document.querySelector("#completed-count");
@@ -233,6 +130,98 @@ if (progressDetails) {
    7. GENERATE TASK CARDS
 ===================================================== */
 
+
+
+async function fetchTasks() {
+
+    taskGrid.textContent = "Loading tasks...";
+
+    try {
+
+        const response = await fetch('http://localhost:3002/api/tasks', {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch tasks");
+        }
+
+        const data = await response.json();
+
+        tasks = data;
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Error loading tasks:", error);
+
+        taskGrid.textContent =
+            "Unable to load tasks. Please check connection or try again";
+
+        return false;
+    }
+}
+
+
+let backendWasConnected = null;
+
+
+async function checkBackendStatus() {
+
+    try {
+
+        const response = await fetch(
+            'http://localhost:3002/api/tasks'
+        );
+
+        if (!response.ok) {
+            throw new Error("Backend is unavailable");
+        }
+
+        backendStatusText.textContent = "Connected";
+
+        backendStatusDot.classList.remove("offline");
+        backendStatusDot.classList.add("connected");
+
+
+        // Detect when the backend comes back online
+
+        if (backendWasConnected === false) {
+
+            console.log("Backend connection restored. Reloading tasks...");
+
+            const tasksLoaded = await fetchTasks();
+
+            if (tasksLoaded) {
+                updateProgress();
+            }
+
+        }
+
+        backendWasConnected = true;
+
+    } catch (error) {
+
+        backendStatusText.textContent = "Offline";
+
+        backendStatusDot.classList.remove("connected");
+        backendStatusDot.classList.add("offline");
+
+        backendWasConnected = false;
+
+    }
+}
+
+
+// Check backend connection immediately
+checkBackendStatus();
+
+// Check again every 10 seconds
+setInterval(checkBackendStatus, 10000);
+
+
+
 function renderTasks() {
 
     const searchTerm = taskSearch.value.trim().toLowerCase();
@@ -243,18 +232,19 @@ function renderTasks() {
             currentFilter === "all" ||
             task.status === currentFilter;
 
-        const matchesSearch =
+       const taskNumber = `task ${task.id}`;
+
+       const matchesSearch =
             task.title.toLowerCase().includes(searchTerm) ||
             task.description.toLowerCase().includes(searchTerm) ||
-            `task ${task.id}`.includes(searchTerm) ||
+            taskNumber.includes(searchTerm) ||
+            String(task.id) === searchTerm ||
             String(task.day).includes(searchTerm);
 
         return matchesFilter && matchesSearch;
     });
 
-
     taskGrid.innerHTML = "";
-
 
     filteredTasks.forEach(task => {
 
@@ -277,7 +267,6 @@ function renderTasks() {
 
             </div>
 
-
             <div class="task-card-content">
 
                 <h3>${task.title}</h3>
@@ -286,22 +275,20 @@ function renderTasks() {
 
             </div>
 
-
             <div class="task-card-actions">
-
-                <button
-                    type="button"
-                    class="view-task-btn"
-                    data-action="view"
-                    data-task-id="${task.id}"
-                >
-                    View Task
-                </button>
-
 
                 ${
                     task.status !== "completed"
                     ? `
+
+                        <button
+                            type="button"
+                            class="view-task-btn"
+                            data-action="view"
+                            data-task-id="${task.id}"
+                        >
+                            View Task
+                        </button>
 
                         <button
                             type="button"
@@ -312,7 +299,6 @@ function renderTasks() {
                         >
                             In Progress
                         </button>
-
 
                         <button
                             type="button"
@@ -326,6 +312,15 @@ function renderTasks() {
 
                     `
                     : `
+
+                        <button
+                            type="button"
+                            class="view-task-btn"
+                            data-action="view"
+                            data-task-id="${task.id}"
+                        >
+                            View Task
+                        </button>
 
                         <span class="completed-label">
                             <i class="fa-solid fa-circle-check"></i>
@@ -341,7 +336,6 @@ function renderTasks() {
 
         taskGrid.appendChild(taskCard);
     });
-
 
     emptyTaskMessage.hidden = filteredTasks.length > 0;
 }
@@ -508,7 +502,7 @@ function updateProgress() {
    10. UPDATE TASK STATUS
 ===================================================== */
 
-function updateTaskStatus(taskId, newStatus) {
+async function updateTaskStatus(taskId, newStatus) {
 
     const selectedTask = tasks.find(
         task => task.id === Number(taskId)
@@ -534,7 +528,28 @@ function updateTaskStatus(taskId, newStatus) {
     }
 
 
+   try {
+    const response = await fetch(`http://localhost:3002/api/tasks/${taskId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            status: newStatus
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to update task status");
+    }
+
     selectedTask.status = newStatus;
+
+} catch (error) {
+    console.error("Error updating task:", error);
+    alert("Unable to update task. Please try again.");
+    return;
+}
 
 
     // Refresh all dashboard sections
@@ -637,15 +652,35 @@ taskSearch.addEventListener("input", function() {
 ===================================================== */
 
 
-function showTaskDetails(taskId, openModal = true) {
 
-    const selectedTask = tasks.find(
-        task => task.id === Number(taskId)
-    );
+async function showTaskDetails(taskId, openModal = true) {
 
-    if (!selectedTask) {
-        return;
+    let selectedTask;
+
+    try {
+        const response = await fetch(`http://localhost:3002/api/tasks/${taskId}`);
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch task details");
+        }
+
+        selectedTask = await response.json();
+
+    } catch (error) {
+
+    console.error("Error loading task details:", error);
+
+    taskModalTitle.textContent = "Task Details";
+
+    taskModalContent.textContent =
+        "Unable to load this task. Please check your connection or try again.";
+
+    if (openModal && !taskModal.open) {
+        taskModal.showModal();
     }
+
+    return;
+}
 
     taskModalTitle.textContent = selectedTask.title;
     taskModal.dataset.taskId = selectedTask.id;
@@ -666,7 +701,6 @@ function showTaskDetails(taskId, openModal = true) {
 
             </div>
 
-
             <div class="modal-task-meta">
 
                 <div class="modal-meta-item">
@@ -679,7 +713,6 @@ function showTaskDetails(taskId, openModal = true) {
 
             </div>
 
-
             <div class="modal-task-description">
 
                 <h3>About this Task</h3>
@@ -687,7 +720,6 @@ function showTaskDetails(taskId, openModal = true) {
                 <p>${selectedTask.modalDescription}</p>
 
             </div>
-
 
             <div class="modal-task-actions">
 
@@ -739,15 +771,6 @@ function showTaskDetails(taskId, openModal = true) {
 
 
 
-// Close modal with close button
-
-closeTaskModal.addEventListener("click", function() {
-
-    taskModal.close();
-
-});
-
-
 // Close modal when clicking outside its content
 
 taskModal.addEventListener("click", function(event) {
@@ -756,6 +779,17 @@ taskModal.addEventListener("click", function(event) {
         taskModal.close();
     }
 
+});
+
+
+// Close modal when clicking the Close button
+
+closeTaskModal.addEventListener("click", function() {
+    taskModal.close();
+});
+
+closeTaskModal.addEventListener("click", function() {
+    taskModal.close();
 });
 
 
@@ -979,28 +1013,17 @@ technologyTabs.forEach(button => {
    18. INITIALIZE DASHBOARD
 ===================================================== */
 
-function initializeDashboard() {
-
-    // Set the initial task filter
-
+async function initializeDashboard() {
     currentFilter = "all";
 
+    const tasksLoaded = await fetchTasks();
 
-    // Generate task cards and quick task rows
-
-    renderTasks();
-
-    renderQuickTasks();
-
-
-    // Display initial progress
+    if (!tasksLoaded) {
+        return;
+    }
 
     updateProgress();
-
 }
-
-
-// Start dashboard
 
 initializeDashboard();
 
