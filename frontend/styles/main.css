@@ -299,6 +299,18 @@ html[data-theme="dark"] .reach-out-email:hover {
     color: var(--amber);
 }
 
+html[data-theme="dark"] .access-submit{
+    color: var(--welcome-muted);
+}
+
+html[data-theme="dark"] .welcome-title{
+    color: var(--amber);
+}
+
+html[data-theme="dark"] .challenge-hero p{
+    color: var(--ink-soft);
+}
+
 
 /* =====================================================
    BASE
@@ -1031,6 +1043,48 @@ img {
     .footer-trail {
         justify-content: flex-start;
     }
+
+
+     .header-nav {
+        display: none;
+    }
+
+    .header-nav.active{
+        display:block;
+        position: absolute;
+        top: 100%;
+        left: 0%;
+        right: 0;
+        background: var(--surface-raised);
+    }
+
+    .nav-trail{
+        flex-direction: column;
+        align-items: flex-start;
+        margin-left: 10px;
+        gap: 10px;
+    }
+
+    .site-header .fa-bars{
+        display: block;
+    }
+
+    .menu-btn {
+        display: block;
+        border: none;
+        background: none;
+    }
+
+    .site-header{
+        display: flex;
+        justify-content: space-between
+    }
+
+    .contact-container{
+        margin-left: 50%;
+    }
+
+
 }
 
 
@@ -1170,6 +1224,10 @@ img {
         display: flex;
         justify-content: space-between
     }
+
+     .contact-container{
+        margin-left: 40%;
+    }
 }
 
 
@@ -1182,6 +1240,7 @@ img {
     .header-cta {
         display: none;
     }
+
 
     .site-header .fa-bars {
         margin-left: auto;
@@ -1238,6 +1297,10 @@ img {
     .site-header{
         display: flex;
         justify-content: space-between
+    }
+
+     .contact-container{
+        margin-left: 0%;
     }
 }
 
@@ -2406,7 +2469,9 @@ img {
     justify-content: center;
     border: 1px solid;
     margin: 25px auto;
-    padding: 6px;
+    width: fit-content;
+    object-fit: cover;
+    padding: 6px 12px;
     border-radius: 5px;
     background: var(--surface-raised);
     color: var(--navy-900)
@@ -2477,10 +2542,6 @@ img {
 
     .roadmap-header {
         font-size: 40px;
-    }
-
-    .back-to-top{
-        margin: 50px 350px 10px;
     }
 
 }
@@ -2575,11 +2636,6 @@ img {
 
     .roadmap-right .task-card:nth-child(4) { order: 7; }
     .roadmap-left .task-card:nth-child(4) { order: 8; }
-
-    .back-to-top {
-        width: fit-content;
-        margin: 25px auto;
-    }
 
 }
 
@@ -5283,4 +5339,10 @@ html[data-theme="dark"] .dashboard .track-font-icon {
 
 .theme-toggle:hover {
     background: var(--panel);
+}
+
+@media (max-width: 1032px) {
+    .header-cta{
+        display: none;
+    }
 }

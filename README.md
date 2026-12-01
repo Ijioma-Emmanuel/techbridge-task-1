@@ -88,13 +88,10 @@ The project is organized into frontend and backend directories, with separate fo
 ```text
 TechBridge Task/
 │
-├── assets/
-│   ├── Laptop with Glowing Code Brackets.png
-│   └── techbridge-logo.png
-│
 ├── backend/
 │   ├── data/
 │   │   └── tasks.json
+│   │
 │   ├── node_modules/
 │   ├── API DOCUMENTATION.md
 │   ├── nodemon.json
@@ -103,6 +100,10 @@ TechBridge Task/
 │   └── server.js
 │
 ├── frontend/
+│   ├── assets/
+│   │   ├── Laptop with Glowing Code Brackets.png
+│   │   └── techbridge-logo.png
+│   │
 │   ├── scripts/
 │   │   ├── challenge.js
 │   │   ├── dashboard.js
@@ -125,10 +126,10 @@ TechBridge Task/
 
 ### Folder Overview
 
-- **assets/** – Contains the images and logo used throughout the website.
 - **backend/** – Contains the Express.js server, API documentation, configuration files, and project dependencies.
 - **backend/data/** – Stores task information in JSON format.
 - **frontend/** – Contains all the website pages, stylesheets, and JavaScript files.
+- **assets/** – Contains the images and logo used throughout the website.
 - **frontend/scripts/** – Contains JavaScript files responsible for the interactive functionality of the different pages.
 - **frontend/styles/** – Contains the main CSS stylesheet used to style the website.
 - **README.md** – Provides documentation about the project, its features, technologies, and setup instructions.
