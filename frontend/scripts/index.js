@@ -1,3 +1,76 @@
+
+/* ===========================
+   THEME TOGGLE
+=========================== */
+
+const themeToggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+
+    // Apply selected theme
+    document.documentElement.setAttribute("data-theme", theme);
+
+    // Save preference
+    try {
+        localStorage.setItem("techbridge-theme", theme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
+    }
+
+    // Update toggle button
+    if (themeToggle) {
+        const isDark = theme === "dark";
+
+        themeToggle.innerHTML = isDark
+            ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+            : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+
+        themeToggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        themeToggle.setAttribute(
+            "title",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        themeToggle.setAttribute("aria-pressed", isDark);
+    }
+}
+
+
+// LOAD SAVED THEME
+let currentTheme = "light";
+
+try {
+    currentTheme = localStorage.getItem("techbridge-theme") || "light";
+} catch (error) {
+    console.warn("Theme preference could not be loaded.");
+}
+
+if (currentTheme !== "dark" && currentTheme !== "light") {
+    currentTheme = "light";
+}
+
+setTheme(currentTheme);
+
+
+// TOGGLE THEME ON CLICK
+if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+
+        const isDark =
+            document.documentElement.getAttribute("data-theme") === "dark";
+
+        setTheme(isDark ? "light" : "dark");
+
+    });
+}
+
+
+
+
 const menuBtn = $('.menu-btn');
 const headerNav = $('.header-nav');
 
